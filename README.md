@@ -1,7 +1,7 @@
 # 梅窩換樓
 
 梅窩租售盤聚合：村屋 700 呎；買盤低過 HK$1,000 萬、大於 400 呎；居屋剔除。
-來源：28Hse、HomeSolutions、千居 Spacious（公開頁面，禮貌速率）。
+來源：28Hse、HomeSolutions、千居 Spacious、四季物業、House730（手動核實）（公開頁面，禮貌速率）。
 
 - `scraper.py` — 抓取＋去重＋新盤／變價標記；來源失敗時保留舊資料，唔會清零。
 - `data/listings.json` — 最新盤源。

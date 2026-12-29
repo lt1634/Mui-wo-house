@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mui Wo listings scraper: 28Hse + HomeSolutions + Spacious （千居）.
+"""Mui Wo listings scraper: 28Hse + HomeSolutions + Spacious （千居） + Four Seasons （四季物業）.
 
 Public pages only, polite rate (one request per source page, daily).
 Best-effort parsing: if a source yields nothing (layout change / block),
@@ -19,6 +19,7 @@ TODAY = date.today().isoformat()
 
 SOURCES = [
     ("28Hse", "售", "https://www.28hse.com/buy/a170/dg62"),
+    ("28Hse", "售", "https://www.28hse.com/buy/a170/dg62/page-2"),
     ("28Hse", "租", "https://www.28hse.com/rent/a170/dg62"),
     ("HomeSolutions", None, "https://homesolutions.hk/?s=Mui+Wo&post_type=property-listing"),
     ("Spacious · 千居", "租",
@@ -74,7 +75,8 @@ def parse_source(src, kind, html):
             chunks[url] = chunk
     for url, chunk in chunks.items():
         window = strip_tags(chunk.split(">", 1)[-1])  # drop partial <a ...> tag
-        if "梅窩" not in window and "Mui Wo" not in window and src != "HomeSolutions":
+        estates = ("海灣樓", "銀河灣畔", "卓濤軒", "梅窩中心", "銀輝大廈", "銀蔚苑", "海景大廈", "家樂閣")
+        if "梅窩" not in window and "Mui Wo" not in window and not any(e in window for e in estates) and src != "HomeSolutions":
             continue
         if "居屋" in window or "土地" in window:
             continue
@@ -83,7 +85,7 @@ def parse_source(src, kind, html):
             or re.search(r"([\d,]{3,6})\s*(?:Sq Ft|sqft|呎)", window)
         rooms = re.search(r"(\d)\s*(?:房|Bedroom)", window)
         baths = re.search(r"(\d)\s*(?:浴室|Bathroom)", window)
-        title = re.search(r"(梅窩[^\s|]{0,12}|橫塘|鹿地塘|大地塘村|銀河灣畔|海灣樓|卓濤軒)", window)
+        title = re.search(r"(梅窩[^\s|]{0,12}|橫塘|鹿地塘|大地塘村|銀河灣畔|海灣樓|卓濤軒|銀輝大廈|銀蔚苑|海景大廈|家樂閣)", window)
         k = kind or ("租" if price and price < 100000 else "售")
         if not price or not area:
             continue
@@ -105,10 +107,71 @@ def parse_source(src, kind, html):
     return out
 
 
+def parse_four_seasons(kind):
+    """Four Seasons Property （四季物業， local Mui Wo agency) list pages.
+    Sale: >400 sq ft and < HK$10M. Rent: 400-1200 sq ft and <= HK$20K.
+    Their catalogue keeps old listings, so titles carry the reference no."""
+    cs = "Mui_Wo" if kind == "售" else "Mui_Wo_r"
+    out = []
+    for page in range(1, 13):
+        url = f"https://fourseasonspropertyltd.com/index.php?c=list&cs={cs}&&pageid={page}"
+        try:
+            html = fetch(url)
+        except Exception as e:
+            print(f"[warn] Four Seasons {kind} p{page}: {e}", file=sys.stderr)
+            break
+        blocks = re.split(r'class="npro"', html)[1:]
+        if not blocks:
+            break
+        for b in blocks:
+            m_id = re.search(r'c=msg&amp;id=(\d+)', b)
+            m_size = re.search(r'Size \(sq\.ft\.\)</td>\s*<td[^>]*>([^<]+)</td>', b)
+            m_price = re.search(r'Asking Price</td>\s*<td[^>]*>([^<]+)</td>', b)
+            m_ref = re.search(r'Reference No\.</td>\s*<td[^>]*>\s*([^<\s]+)', b)
+            if not (m_id and m_size and m_price):
+                continue
+            size_m = re.search(r'([\d,]+)', m_size.group(1))
+            size = int(size_m.group(1).replace(",", "")) if size_m else 0
+            ps = m_price.group(1).replace("$", "").strip()
+            if ps.endswith("M"):
+                price = int(float(ps[:-1]) * 1_000_000)
+            elif ps.endswith("K"):
+                price = int(float(ps[:-1]) * 1000)
+            else:
+                continue
+            if kind == "售" and not (size > 400 and price < 10_000_000):
+                continue
+            if kind == "租" and not (400 <= size <= 1200 and price <= 20000):
+                continue
+            ref = m_ref.group(1) if m_ref else m_id.group(1)
+            extra = m_size.group(1).replace("&#39;", "'").strip()
+            out.append({
+                "t": f"梅窩村屋（四季 {ref}）",
+                "d": f"四季物業 {ref} · {extra}",
+                "p": price,
+                "pl": (f"${price/10000:g}萬" if kind == "售" else f"${price:,}/月"),
+                "s": size, "r": 0, "b": 0,
+                "src": "四季物業", "k": kind, "v": 1,
+                "u": f"https://fourseasonspropertyltd.com/index.php?c=msg&id={m_id.group(1)}&",
+            })
+        time.sleep(1)
+    return out
+
+
+# House730 blocks scrapers (403); verified-current listings found via search
+# are seeded manually and kept by the keep-previous logic on reruns.
+MANUAL = [{
+    "t": "梅窩鹿地塘村地下", "d": "House730 · 鹿地塘村 700呎地下 3房1廁 門前平台（放盤到期 2027-01-18）",
+    "p": 13000, "pl": "$13,000/月", "s": 700, "r": 3, "b": 1,
+    "src": "House730", "k": "租", "v": 1,
+    "u": "https://www.house730.com/rent-property-9366000/%E5%A4%A7%E5%B6%BC%E5%B1%B1-%E5%A4%A7%E5%B6%BC%E5%B1%B1%E6%A2%85%E7%AA%A9/",
+}]
+
+
 def dedupe(items):
     seen, out = set(), []
     for x in items:
-        key = (re.sub(r"\s", "", x["t"]), x["p"], x["s"], x["k"])
+        key = (x["p"], x["s"], x["k"])
         if key in seen:
             x = dict(x, d=x["d"] + "（疑似重複）")
         seen.add(key)
@@ -133,6 +196,14 @@ def main():
             ok_sources.add((src, kind))
             fresh.extend(items)
         time.sleep(2)  # polite rate
+    for kind in ("售", "租"):
+        items = parse_four_seasons(kind)
+        print(f"四季物業 {kind}: {len(items)} listings")
+        if items:
+            ok_sources.add(("四季物業", kind))
+            fresh.extend(items)
+    fresh.extend(MANUAL)
+    ok_sources.add(("House730", "租"))
     # keep previous listings from sources that failed / returned nothing
     kept = [x for x in prev
             if (x["src"].split(" ·")[0], x["k"]) not in ok_sources
