@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>梅窩換樓</title><meta name="description" content="梅窩租售盤聚合 · 村屋 700 呎、買盤 $1,000萬以下超過 400 呎，唔要居屋。每日自動更新。">
+<title>梅窩換樓</title><meta name="description" content="梅窩租售盤聚合 · 村屋 700 呎、買盤低過 $420萬、超過 400 呎，唔要居屋。手動更新。">
 <style>
 :root{--bg:#F2EFE9;--fg:#161615;--muted:#6b675f;--teal:#1F5C52;--card:#fffdf8;--line:#ddd6c9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;padding:16px 16px 48px}
@@ -21,8 +21,8 @@ h3{margin:2px 0;font-family:serif;font-size:20px}.desc{color:var(--muted);font-s
 .fav{border-radius:10px}.fav.on{background:#f3e8d2}
 </style></head><body><div class="wrap">
 <header><p class="kicker">Silvermine Bay</p><h1>梅窩換樓</h1>
-<p class="sub">只睇梅窩。村屋 700 呎；買盤低過 $1,000萬、大於 400 呎。居屋自動剔除。</p></header>
-<p class="note" id="note">每日自動更新（28Hse／HomeSolutions／千居）。價錢以原文為準，請撳「開原文」核實。</p>
+<p class="sub">只睇梅窩。村屋 700 呎；買盤低過 $420萬、大於 400 呎。居屋自動剔除。</p></header>
+<p class="note" id="note">手動更新（28Hse／四季物業／範梁櫥窗等）。價錢以原文為準，請撳「開原文」核實。</p>
 <div class="bar"><button data-f="all" class="on">全部</button><button data-f="售">售盤</button><button data-f="租">租盤</button><button data-f="fav">心水</button>
 <select id="sort"><option value="">預設排序</option><option value="lo">價錢低至高</option><option value="hi">價錢高至低</option><option value="psf">呎價低至高</option></select>
 <span id="count"></span></div><div class="grid" id="grid"></div></div>
@@ -43,6 +43,6 @@ document.querySelectorAll(".fav").forEach(b=>b.onclick=()=>{favs.has(b.dataset.u
 document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));render()});
 document.getElementById("sort").onchange=render;
 fetch("data/listings.json").then(r=>r.json()).then(d=>{L=d.listings;
-document.getElementById("note").textContent=`最後更新 ${d.updated} · 每日自動更新（28Hse／HomeSolutions／千居）。價錢以原文為準，請撳「開原文」核實。`;
+document.getElementById("note").textContent=`最後更新 ${d.updated} · 手動更新（28Hse／四季物業／範梁櫥窗等）。價錢以原文為準，請撳「開原文」核實。`;
 render()}).catch(()=>{grid.innerHTML="<p>資料載入失敗，請稍後再試。</p>"});
 </script></body></html>

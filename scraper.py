@@ -4,9 +4,9 @@
 Public pages only, polite rate (one request per source page, daily).
 Best-effort parsing: if a source yields nothing (layout change / block),
 its previous listings are kept so the page never goes blank.
-Criteria: Mui Wo only; village house 700 sq ft ideal; buy < HK$10M and
+Criteria: Mui Wo only; village house 700 sq ft ideal; buy < HK$4.2M and
 > 400 sq ft; exclude Home Ownership Scheme （居屋） and land （土地）.
-Near-misses are kept with v=0, matching the original page behaviour.
+Buy listings outside the criteria are dropped, including kept/manual ones.
 """
 import json, re, sys, time, urllib.request
 from datetime import date
@@ -90,10 +90,9 @@ def parse_source(src, kind, html):
         if not price or not area:
             continue
         size = int(area.group(1).replace(",", ""))
-        if k == "售" and (price >= 10_000_000 or size <= 400):
-            v = 0
-        else:
-            v = 1
+        if k == "售" and (price >= 4_200_000 or size <= 400):
+            continue
+        v = 1
         out.append({
             "t": title.group(1) if title else "梅窩盤源",
             "d": window[:80].strip(),
@@ -109,7 +108,7 @@ def parse_source(src, kind, html):
 
 def parse_four_seasons(kind):
     """Four Seasons Property （四季物業， local Mui Wo agency) list pages.
-    Sale: >400 sq ft and < HK$10M. Rent: 400-1200 sq ft and <= HK$20K.
+    Sale: >400 sq ft and < HK$4.2M. Rent: 400-1200 sq ft and <= HK$20K.
     Their catalogue keeps old listings, so titles carry the reference no."""
     cs = "Mui_Wo" if kind == "售" else "Mui_Wo_r"
     out = []
@@ -139,7 +138,7 @@ def parse_four_seasons(kind):
                 price = int(float(ps[:-1]) * 1000)
             else:
                 continue
-            if kind == "售" and not (size > 400 and price < 10_000_000):
+            if kind == "售" and not (size > 400 and price < 4_200_000):
                 continue
             if kind == "租" and not (400 <= size <= 1200 and price <= 20000):
                 continue
@@ -210,7 +209,8 @@ def main():
     kept = [x for x in prev
             if (x["src"].split(" ·")[0], x["k"]) not in ok_sources
             and not any(x["u"] == f["u"] for f in fresh)]
-    merged = dedupe(fresh + kept)
+    merged = dedupe([x for x in fresh + kept
+                     if x["k"] != "售" or (x["p"] < 4_200_000 and x["s"] > 400)])
     for x in merged:
         old = prev_by_url.get(x["u"])
         x["first_seen"] = old.get("first_seen", TODAY) if old else TODAY
