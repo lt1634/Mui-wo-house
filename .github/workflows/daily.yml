@@ -1,0 +1,42 @@
+name: Daily listings update
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 09:00 HKT daily
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scrape listings
+        run: python3 scraper.py
+      - name: Commit data if changed
+        run: |
+          git config user.name "mui-wo-bot"
+          git config user.email "actions@github.com"
+          git add data/listings.json
+          git diff --cached --quiet || git commit -m "data: daily listings update"
+          git push || true
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
