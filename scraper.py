@@ -59,31 +59,35 @@ def parse_price(text, kind):
 
 
 def parse_source(src, kind, html):
-    out, seen = [], set()
+    out = []
+    # Each listing link appears twice (photo + title); keep the longest
+    # chunk per URL so the photo link does not truncate the details.
+    chunks = {}
     for m in LINK_RE[src].finditer(html):
         url = m.group(1)
-        if url in seen:
-            continue
-        seen.add(url)
         chunk = html[m.start():m.start() + 3000]
-        nxt = LINK_RE[src].search(chunk, 10)
-        if nxt:
-            chunk = chunk[:nxt.start()]
-        window = strip_tags(chunk)
+        for nxt in LINK_RE[src].finditer(chunk, 10):
+            if nxt.group(1) != url:
+                chunk = chunk[:nxt.start()]
+                break
+        if len(chunk) > len(chunks.get(url, "")):
+            chunks[url] = chunk
+    for url, chunk in chunks.items():
+        window = strip_tags(chunk.split(">", 1)[-1])  # drop partial <a ...> tag
         if "梅窩" not in window and "Mui Wo" not in window and src != "HomeSolutions":
             continue
         if "居屋" in window or "土地" in window:
             continue
         price = parse_price(window, kind)
-        area = re.search(r"(?:實用面積[:：]?\s*|建築面積[:：]?\s*|實用\s*|建築\s*)(\d{3,4})\s*呎", window) \
-            or re.search(r"(\d{3,4})\s*(?:Sq Ft|sqft|呎)", window)
+        area = re.search(r"(?:實用面積[:：]?\s*|建築面積[:：]?\s*|實用\s*|建築\s*)([\d,]{3,6})\s*呎", window) \
+            or re.search(r"([\d,]{3,6})\s*(?:Sq Ft|sqft|呎)", window)
         rooms = re.search(r"(\d)\s*(?:房|Bedroom)", window)
         baths = re.search(r"(\d)\s*(?:浴室|Bathroom)", window)
         title = re.search(r"(梅窩[^\s|]{0,12}|橫塘|鹿地塘|大地塘村|銀河灣畔|海灣樓|卓濤軒)", window)
         k = kind or ("租" if price and price < 100000 else "售")
         if not price or not area:
             continue
-        size = int(area.group(1))
+        size = int(area.group(1).replace(",", ""))
         if k == "售" and (price >= 10_000_000 or size <= 400):
             v = 0
         else:
@@ -131,7 +135,7 @@ def main():
         time.sleep(2)  # polite rate
     # keep previous listings from sources that failed / returned nothing
     kept = [x for x in prev
-            if (x["src"], x["k"]) not in ok_sources
+            if (x["src"].split(" ·")[0], x["k"]) not in ok_sources
             and not any(x["u"] == f["u"] for f in fresh)]
     merged = dedupe(fresh + kept)
     for x in merged:
