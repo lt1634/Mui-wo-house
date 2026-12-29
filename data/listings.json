@@ -15,12 +15,12 @@
    "img": "https://i1.28hse.com/2026/01/202601261843448267733_large.jpg",
    "u": "https://www.28hse.com/buy/apartment/property-3719244",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
    "t": "梅窩大地塘村",
-   "d": "地下單位, 3房連寬敞大廳 · 地下（疑似同上盤重複）",
+   "d": "地下單位, 3房連寬敞大廳 · 地下（疑似同上盤重複）（疑似重複）",
    "p": 3500000,
    "pl": "$350萬",
    "s": 700,
@@ -32,7 +32,7 @@
    "img": "https://i1.28hse.com/2026/07/202607241526038388009_large.jpg",
    "u": "https://www.28hse.com/buy/apartment/property-3944887",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -49,7 +49,7 @@
    "img": "https://i1.28hse.com/2026/09/202609020952357185523_large.jpg",
    "u": "https://www.28hse.com/buy/apartment/property-3996814",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -65,7 +65,7 @@
    "v": 1,
    "u": "https://www.28hse.com/buy/apartment/property-3772067",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -81,7 +81,7 @@
    "v": 1,
    "u": "https://homesolutions.hk/property-listing/53154-2/",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -97,7 +97,7 @@
    "v": 1,
    "u": "https://homesolutions.hk/property-listing/53874-2/",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -113,7 +113,7 @@
    "v": 1,
    "u": "https://www.spacious.hk/zh-tw/%E9%A6%99%E6%B8%AF/n/137-%E6%A2%85%E7%AA%A9/b/68943--%E9%B9%BF%E5%9C%B0%E5%A1%98",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -129,7 +129,7 @@
    "v": 1,
    "u": "https://www.spacious.hk/zh-tw/%E9%A6%99%E6%B8%AF/n/137-%E6%A2%85%E7%AA%A9/b/66244--%E6%A9%AB%E5%A1%98",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -145,7 +145,7 @@
    "v": 1,
    "u": "https://homesolutions.hk/property-listing/53646-2/",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -161,7 +161,7 @@
    "v": 1,
    "u": "https://homesolutions.hk/property-listing/53832-2/",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -177,7 +177,7 @@
    "v": 0,
    "u": "https://homesolutions.hk/property-listing/53128-2/",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -194,7 +194,7 @@
    "img": "https://i1.28hse.com/2026/08/202608301539583010449_large.jpg",
    "u": "https://www.28hse.com/buy/apartment/property-3993346",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -210,7 +210,7 @@
    "v": 0,
    "u": "https://homesolutions.hk/property-listing/53681-2/",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   },
   {
@@ -226,7 +226,7 @@
    "v": 0,
    "u": "https://homesolutions.hk/property-listing/53710-2/",
    "first_seen": "2026-12-29",
-   "is_new": false,
+   "is_new": true,
    "price_changed": false
   }
  ]
