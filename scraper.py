@@ -167,6 +167,7 @@ MANUAL = [{
     "u": "https://www.house730.com/rent-property-9366000/%E5%A4%A7%E5%B6%BC%E5%B1%B1-%E5%A4%A7%E5%B6%BC%E5%B1%B1%E6%A2%85%E7%AA%A9/",
 }]
 
+MANUAL += [{'t': '梅窩大地塘村地下', 'd': '範梁地產櫥窗相片 2026-12-29 · 地下單位 3房 獨家代理', 'p': 3500000, 'pl': '$350萬', 's': 700, 'r': 3, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-1'}, {'t': '梅窩白銀鄉村', 'd': '範梁地產櫥窗相片 2026-12-29 · 1/F連露台 2房', 'p': 1680000, 'pl': '$168萬', 's': 440, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-2'}, {'t': '梅窩銀寶大廈', 'd': '範梁地產櫥窗相片 2026-12-29 · 542呎+268呎平台 2房', 'p': 4500000, 'pl': '$450萬', 's': 542, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-3'}, {'t': '梅窩白銀鄉村', 'd': '範梁地產櫥窗相片 2026-12-29 · 1/F連露台 3房', 'p': 2700000, 'pl': '$270萬', 's': 700, 'r': 3, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-4'}, {'t': '梅窩銀寶大廈', 'd': '範梁地產櫥窗相片 2026-12-29 · 2房2廁 連278呎天台', 'p': 4800000, 'pl': '$480萬', 's': 542, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-5'}, {'t': '梅窩鹿地塘村', 'd': '範梁地產櫥窗相片 2026-12-29 · 1/F連露台 3房', 'p': 2600000, 'pl': '$260萬', 's': 600, 'r': 3, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-6'}, {'t': '梅窩新龍圍村', 'd': '範梁地產櫥窗相片 2026-12-29 · 1/F連露台 2房', 'p': 4100000, 'pl': '$410萬', 's': 700, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-7'}, {'t': '梅窩白銀鄉村', 'd': '範梁地產櫥窗相片 2026-12-29 · 1/F連露台 2房', 'p': 1980000, 'pl': '$198萬', 's': 400, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 0, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-8'}, {'t': '梅窩鹿地塘村', 'd': '範梁地產櫥窗相片 2026-12-29 · 2/F連天台 3房 連租約', 'p': 4380000, 'pl': '$438萬', 's': 700, 'r': 3, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-9'}, {'t': '梅窩海景大廈', 'd': '範梁地產櫥窗相片 2026-12-29 · 3房 實用402呎', 'p': 4500000, 'pl': '$450萬', 's': 402, 'r': 3, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-10'}, {'t': '梅窩海景大廈', 'd': '範梁地產櫥窗相片 2026-12-29 · 403呎+279呎天台 2房', 'p': 4000000, 'pl': '$400萬', 's': 403, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-11'}]
 
 def dedupe(items):
     seen, out = set(), []
@@ -204,6 +205,7 @@ def main():
             fresh.extend(items)
     fresh.extend(MANUAL)
     ok_sources.add(("House730", "租"))
+    ok_sources.add(("範梁地產櫥窗", "售"))
     # keep previous listings from sources that failed / returned nothing
     kept = [x for x in prev
             if (x["src"].split(" ·")[0], x["k"]) not in ok_sources
