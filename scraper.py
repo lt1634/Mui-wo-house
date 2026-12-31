@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Mui Wo listings scraper: 28Hse + HomeSolutions + Spacious （千居） + Four Seasons （四季物業）.
+"""Mui Wo + Tung Chung listings scraper: 28Hse + HomeSolutions + Spacious （千居） + Four Seasons （四季物業）.
 
 Public pages only, polite rate (one request per source page, daily).
 Best-effort parsing: if a source yields nothing (layout change / block),
 its previous listings are kept so the page never goes blank.
-Criteria: Mui Wo only; village house 700 sq ft ideal; buy < HK$4.2M and
-> 400 sq ft; exclude Home Ownership Scheme （居屋） and land （土地）.
+Criteria: Mui Wo + Tung Chung; buy < HK$4.2M and > 400 sq ft; rent >400 sq ft
+and <= HK$20K; exclude Home Ownership Scheme （居屋） and land （土地）.
+Tung Chung private sale prices are usually > HK$4.2M, so qualifying sale may be 0.
 Buy listings outside the criteria are dropped, including kept/manual ones.
 """
 import json, re, sys, time, urllib.request
@@ -18,14 +19,17 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; mui-wo-listings/1.0; personal use)
 TODAY = date.today().isoformat()
 
 SOURCES = [
-    ("28Hse", "售", "https://www.28hse.com/buy/a170/dg62"),
-    ("28Hse", "售", "https://www.28hse.com/buy/a170/dg62/page-2"),
-    ("28Hse", "租", "https://www.28hse.com/rent/a170/dg62"),
-    ("HomeSolutions", None, "https://homesolutions.hk/?s=Mui+Wo&post_type=property-listing"),
+    ("28Hse", "售", "https://www.28hse.com/buy/a170/dg62", "梅窩"),
+    ("28Hse", "售", "https://www.28hse.com/buy/a170/dg62/page-2", "梅窩"),
+    ("28Hse", "租", "https://www.28hse.com/rent/a170/dg62", "梅窩"),
+    ("28Hse", "售", "https://www.28hse.com/buy/a170/dg61", "東涌"),
+    ("28Hse", "售", "https://www.28hse.com/buy/a170/dg61/page-2", "東涌"),
+    ("28Hse", "租", "https://www.28hse.com/rent/a170/dg61", "東涌"),
+    ("HomeSolutions", None, "https://homesolutions.hk/?s=Mui+Wo&post_type=property-listing", "梅窩"),
     ("Spacious · 千居", "租",
-     "https://www.spacious.hk/zh-tw/%E9%A6%99%E6%B8%AF/n/137-%E6%A2%85%E7%AA%A9/%E7%A7%9F%E5%B1%8B"),
+     "https://www.spacious.hk/zh-tw/%E9%A6%99%E6%B8%AF/n/137-%E6%A2%85%E7%AA%A9/%E7%A7%9F%E5%B1%8B", "梅窩"),
     ("Spacious · 千居", "售",
-     "https://www.spacious.hk/zh-tw/%E9%A6%99%E6%B8%AF/n/137-%E6%A2%85%E7%AA%A9/%E8%B2%B7%E5%B1%8B"),
+     "https://www.spacious.hk/zh-tw/%E9%A6%99%E6%B8%AF/n/137-%E6%A2%85%E7%AA%A9/%E8%B2%B7%E5%B1%8B", "梅窩"),
 ]
 
 LINK_RE = {
@@ -59,7 +63,7 @@ def parse_price(text, kind):
     return None
 
 
-def parse_source(src, kind, html):
+def parse_source(src, kind, html, area="梅窩"):
     out = []
     # Each listing link appears twice (photo + title); keep the longest
     # chunk per URL so the photo link does not truncate the details.
@@ -76,7 +80,9 @@ def parse_source(src, kind, html):
     for url, chunk in chunks.items():
         window = strip_tags(chunk.split(">", 1)[-1])  # drop partial <a ...> tag
         estates = ("海灣樓", "銀河灣畔", "卓濤軒", "梅窩中心", "銀輝大廈", "銀蔚苑", "海景大廈", "家樂閣")
-        if "梅窩" not in window and "Mui Wo" not in window and not any(e in window for e in estates) and src != "HomeSolutions":
+        if area == "梅窩" and "梅窩" not in window and "Mui Wo" not in window and not any(e in window for e in estates) and src != "HomeSolutions":
+            continue
+        if area == "東涌" and "東涌" not in window:
             continue
         if "居屋" in window or "土地" in window:
             continue
@@ -92,16 +98,18 @@ def parse_source(src, kind, html):
         size = int(area.group(1).replace(",", ""))
         if k == "售" and (price >= 4_200_000 or size <= 400):
             continue
+        if k == "租" and (size <= 400 or price > 20000):
+            continue
         v = 1
         out.append({
-            "t": title.group(1) if title else "梅窩盤源",
+            "t": title.group(1) if title else f"{area}盤源",
             "d": window[:80].strip(),
             "p": price,
             "pl": (f"${price/10000:g}萬" if k == "售" else f"${price:,}/月"),
             "s": size,
             "r": int(rooms.group(1)) if rooms else 0,
             "b": int(baths.group(1)) if baths else 0,
-            "src": src, "k": k, "v": v, "u": url,
+            "src": src, "k": k, "v": v, "a": area, "u": url,
         })
     return out
 
@@ -185,13 +193,13 @@ def main():
         prev = json.loads(DATA.read_text(encoding="utf-8")).get("listings", [])
     prev_by_url = {x["u"]: x for x in prev}
     fresh, ok_sources = [], set()
-    for src, kind, url in SOURCES:
+    for src, kind, url, area in SOURCES:
         try:
-            items = parse_source(src, kind, fetch(url))
+            items = parse_source(src, kind, fetch(url), area)
         except Exception as e:  # keep old data for this source
             print(f"[warn] {src} {kind} fetch failed: {e}", file=sys.stderr)
             items = []
-        print(f"{src} {kind}: {len(items)} listings")
+        print(f"{src} {area} {kind}: {len(items)} listings")
         if items:
             ok_sources.add((src, kind))
             fresh.extend(items)
@@ -209,6 +217,8 @@ def main():
     kept = [x for x in prev
             if (x["src"].split(" ·")[0], x["k"]) not in ok_sources
             and not any(x["u"] == f["u"] for f in fresh)]
+    for x in fresh + kept:
+        x.setdefault("a", "梅窩")
     merged = dedupe([x for x in fresh + kept
                      if x["k"] != "售" or (x["p"] < 4_200_000 and x["s"] > 400)])
     for x in merged:
