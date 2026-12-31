@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>梅窩＋東涌換樓</title><meta name="description" content="梅窩＋東涌租售盤聚合 · 買盤低過 $420萬、超過 400 呎，唔要居屋。手動更新。">
+<title>梅窩＋東涌換樓</title><meta name="description" content="梅窩＋東涌租售盤聚合 · 梅窩買盤低過 $420萬、超過400呎；東涌售盤至 $650萬、超過350呎（居屋標明）、租至 $25,000。手動更新。">
 <style>
 :root{--bg:#F2EFE9;--fg:#161615;--muted:#6b675f;--teal:#1F5C52;--card:#fffdf8;--line:#ddd6c9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;padding:16px 16px 48px}
@@ -21,7 +21,7 @@ h3{margin:2px 0;font-family:serif;font-size:20px}.desc{color:var(--muted);font-s
 .fav{border-radius:10px}.fav.on{background:#f3e8d2}
 </style></head><body><div class="wrap">
 <header><p class="kicker">Silvermine Bay</p><h1>梅窩＋東涌換樓</h1>
-<p class="sub">梅窩同東涌。買盤低過 $420萬、大於 400 呎，居屋自動剔除；東涌私人屋苑售價普遍高過 $420萬，合條件售盤暫時 0 個，租盤照列。</p></header>
+<p class="sub">梅窩：售低過 $420萬、大於400呎。東涌擴闊：售至 $650萬、大於350呎，居屋標明（多數未補地價）；租大於350呎、至 $25,000。</p></header>
 <p class="note" id="note">手動更新（28Hse／四季物業／範梁櫥窗等）。價錢以原文為準，請撳「開原文」核實。</p>
 <div class="bar"><button data-a="all" class="on">全部地區</button><button data-a="梅窩">梅窩</button><button data-a="東涌">東涌</button></div><div class="bar"><button data-f="all" class="on">全部</button><button data-f="售">售盤</button><button data-f="租">租盤</button><button data-f="fav">心水</button>
 <select id="sort"><option value="">預設排序</option><option value="lo">價錢低至高</option><option value="hi">價錢高至低</option><option value="psf">呎價低至高</option></select>
@@ -34,7 +34,7 @@ const s=document.getElementById("sort").value;
 if(s==="lo")a.sort((x,y)=>x.p-y.p);if(s==="hi")a.sort((x,y)=>y.p-x.p);if(s==="psf")a.sort((x,y)=>x.p/x.s-y.p/y.s);
 document.getElementById("count").textContent=a.length+" 個盤";
 grid.innerHTML=a.map(x=>`<article class="card">${x.img?`<img loading="lazy" src="${x.img}" alt="">`:`<div class="noimg">${x.t}</div>`}
-<div class="body"><div class="tags"><span class="tag${x.v?"":" near"}">${x.v?"合條件":"接近"}</span><span class="tag">${x.a||"梅窩"}</span><span class="tag">${x.k}</span>${x.s===700?'<span class="tag">村屋</span>':""}${x.is_new?'<span class="tag new">新盤</span>':""}${x.price_changed?'<span class="tag chg">變價</span>':""}</div>
+<div class="body"><div class="tags"><span class="tag${x.v?"":" near"}">${x.v?"合條件":"接近"}</span><span class="tag">${x.a||"梅窩"}</span><span class="tag">${x.k}</span>${x.s===700&&x.a!=="東涌"?'<span class="tag">村屋</span>':""}${x.hos?'<span class="tag chg">居屋</span>':""}${x.is_new?'<span class="tag new">新盤</span>':""}${x.price_changed?'<span class="tag chg">變價</span>':""}</div>
 <h3>${x.t}</h3><p class="desc">${x.d}</p><div class="price">${x.pl}</div>
 <div class="meta">${x.s}呎 @${Math.round(x.p/x.s).toLocaleString()} · ${x.r}房 ${x.b}浴 · ${x.src}</div>
 <div class="foot"><a href="${x.u}" target="_blank" rel="noopener">開原文</a>

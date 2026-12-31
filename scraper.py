@@ -4,9 +4,9 @@
 Public pages only, polite rate (one request per source page, daily).
 Best-effort parsing: if a source yields nothing (layout change / block),
 its previous listings are kept so the page never goes blank.
-Criteria: Mui Wo + Tung Chung; buy < HK$4.2M and > 400 sq ft; rent >400 sq ft
-and <= HK$20K; exclude Home Ownership Scheme （居屋） and land （土地）.
-Tung Chung private sale prices are usually > HK$4.2M, so qualifying sale may be 0.
+Criteria: Mui Wo buy < HK$4.2M, >400 sq ft, rent <=HK$20K. Tung Chung expanded:
+buy <=HK$6.5M, >350 sq ft (HOS kept, labelled hos=1); rent >350, <=HK$25K.
+Land （土地） excluded everywhere.
 Buy listings outside the criteria are dropped, including kept/manual ones.
 """
 import json, re, sys, time, urllib.request
@@ -24,7 +24,9 @@ SOURCES = [
     ("28Hse", "租", "https://www.28hse.com/rent/a170/dg62", "梅窩"),
     ("28Hse", "售", "https://www.28hse.com/buy/a170/dg61", "東涌"),
     ("28Hse", "售", "https://www.28hse.com/buy/a170/dg61/page-2", "東涌"),
+    ("28Hse", "售", "https://www.28hse.com/buy/a170/dg61/page-3", "東涌"),
     ("28Hse", "租", "https://www.28hse.com/rent/a170/dg61", "東涌"),
+    ("28Hse", "租", "https://www.28hse.com/rent/a170/dg61/page-2", "東涌"),
     ("HomeSolutions", None, "https://homesolutions.hk/?s=Mui+Wo&post_type=property-listing", "梅窩"),
     ("Spacious · 千居", "租",
      "https://www.spacious.hk/zh-tw/%E9%A6%99%E6%B8%AF/n/137-%E6%A2%85%E7%AA%A9/%E7%A7%9F%E5%B1%8B", "梅窩"),
@@ -84,21 +86,23 @@ def parse_source(src, kind, html, area="梅窩"):
             continue
         if area == "東涌" and "東涌" not in window:
             continue
-        if "居屋" in window or "土地" in window:
+        if "土地" in window or ("居屋" in window and area != "東涌"):
             continue
+        hos = 1 if "居屋" in window else 0
         price = parse_price(window, kind)
-        area = re.search(r"(?:實用面積[:：]?\s*|建築面積[:：]?\s*|實用\s*|建築\s*)([\d,]{3,6})\s*呎", window) \
+        size_m = re.search(r"(?:實用面積[:：]?\s*|建築面積[:：]?\s*|實用\s*|建築\s*)([\d,]{3,6})\s*呎", window) \
             or re.search(r"([\d,]{3,6})\s*(?:Sq Ft|sqft|呎)", window)
         rooms = re.search(r"(\d)\s*(?:房|Bedroom)", window)
         baths = re.search(r"(\d)\s*(?:浴室|Bathroom)", window)
-        title = re.search(r"(梅窩[^\s|]{0,12}|橫塘|鹿地塘|大地塘村|銀河灣畔|海灣樓|卓濤軒|銀輝大廈|銀蔚苑|海景大廈|家樂閣)", window)
+        title = re.search(r"(映灣園|藍天海岸|東堤灣畔|海堤灣畔|東環|昇薈|裕東苑|裕泰苑|梅窩[^\s|]{0,12}|橫塘|鹿地塘|大地塘村|銀河灣畔|海灣樓|卓濤軒|銀輝大廈|銀蔚苑|海景大廈|家樂閣)", window)
         k = kind or ("租" if price and price < 100000 else "售")
-        if not price or not area:
+        if not price or not size_m:
             continue
-        size = int(area.group(1).replace(",", ""))
-        if k == "售" and (price >= 4_200_000 or size <= 400):
+        size = int(size_m.group(1).replace(",", ""))
+        lim_p, lim_s, lim_r = (6_500_000, 350, 25000) if area == "東涌" else (4_200_000, 400, 20000)
+        if k == "售" and (price > lim_p or size <= lim_s):
             continue
-        if k == "租" and (size <= 400 or price > 20000):
+        if k == "租" and (size <= lim_s or price > lim_r):
             continue
         v = 1
         out.append({
@@ -109,7 +113,7 @@ def parse_source(src, kind, html, area="梅窩"):
             "s": size,
             "r": int(rooms.group(1)) if rooms else 0,
             "b": int(baths.group(1)) if baths else 0,
-            "src": src, "k": k, "v": v, "a": area, "u": url,
+            "src": src, "k": k, "v": v, "a": area, "u": url, **({"hos": 1} if hos else {}),
         })
     return out
 
@@ -219,8 +223,11 @@ def main():
             and not any(x["u"] == f["u"] for f in fresh)]
     for x in fresh + kept:
         x.setdefault("a", "梅窩")
-    merged = dedupe([x for x in fresh + kept
-                     if x["k"] != "售" or (x["p"] < 4_200_000 and x["s"] > 400)])
+    def _ok(x):
+        if x["k"] != "售":
+            return x.get("a") != "東涌" or (x["s"] > 350 and x["p"] <= 25000)
+        return (x["p"] <= 6_500_000 and x["s"] > 350) if x.get("a") == "東涌" else (x["p"] < 4_200_000 and x["s"] > 400)
+    merged = dedupe([x for x in fresh + kept if _ok(x)])
     for x in merged:
         old = prev_by_url.get(x["u"])
         x["first_seen"] = old.get("first_seen", TODAY) if old else TODAY
