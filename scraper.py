@@ -27,6 +27,8 @@ SOURCES = [
     ("28Hse", "售", "https://www.28hse.com/buy/a170/dg61/page-3", "東涌"),
     ("28Hse", "租", "https://www.28hse.com/rent/a170/dg61", "東涌"),
     ("28Hse", "租", "https://www.28hse.com/rent/a170/dg61/page-2", "東涌"),
+    ("28Hse", "售", "https://www.28hse.com/buy/a170/dg61/c4711", "東涌"),  # 藍天海岸專區
+    ("28Hse", "租", "https://www.28hse.com/rent/a170/dg61/c4711", "東涌"),
     ("HomeSolutions", None, "https://homesolutions.hk/?s=Mui+Wo&post_type=property-listing", "梅窩"),
     ("Spacious · 千居", "租",
      "https://www.spacious.hk/zh-tw/%E9%A6%99%E6%B8%AF/n/137-%E6%A2%85%E7%AA%A9/%E7%A7%9F%E5%B1%8B", "梅窩"),
@@ -99,7 +101,7 @@ def parse_source(src, kind, html, area="梅窩"):
         if not price or not size_m:
             continue
         size = int(size_m.group(1).replace(",", ""))
-        lim_p, lim_s, lim_r = (6_500_000, 350, 25000) if area == "東涌" else (4_200_000, 400, 20000)
+        lim_p, lim_s, lim_r = (10_000_000, 350, 30000) if "藍天海岸" in window else ((6_500_000, 350, 25000) if area == "東涌" else (4_200_000, 400, 20000))
         if k == "售" and (price > lim_p or size <= lim_s):
             continue
         if k == "租" and (size <= lim_s or price > lim_r):
@@ -113,7 +115,7 @@ def parse_source(src, kind, html, area="梅窩"):
             "s": size,
             "r": int(rooms.group(1)) if rooms else 0,
             "b": int(baths.group(1)) if baths else 0,
-            "src": src, "k": k, "v": v, "a": area, "u": url, **({"hos": 1} if hos else {}),
+            "src": src, "k": k, "v": v, "a": area, "u": url, **({"e": "藍天海岸"} if "藍天海岸" in window else {}), **({"hos": 1} if hos else {}),
         })
     return out
 
@@ -180,6 +182,8 @@ MANUAL = [{
 
 MANUAL += [{'t': '梅窩大地塘村地下', 'd': '範梁地產櫥窗相片 2026-12-29 · 地下單位 3房 獨家代理', 'p': 3500000, 'pl': '$350萬', 's': 700, 'r': 3, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-1'}, {'t': '梅窩白銀鄉村', 'd': '範梁地產櫥窗相片 2026-12-29 · 1/F連露台 2房', 'p': 1680000, 'pl': '$168萬', 's': 440, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-2'}, {'t': '梅窩銀寶大廈', 'd': '範梁地產櫥窗相片 2026-12-29 · 542呎+268呎平台 2房', 'p': 4500000, 'pl': '$450萬', 's': 542, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-3'}, {'t': '梅窩白銀鄉村', 'd': '範梁地產櫥窗相片 2026-12-29 · 1/F連露台 3房', 'p': 2700000, 'pl': '$270萬', 's': 700, 'r': 3, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-4'}, {'t': '梅窩銀寶大廈', 'd': '範梁地產櫥窗相片 2026-12-29 · 2房2廁 連278呎天台', 'p': 4800000, 'pl': '$480萬', 's': 542, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-5'}, {'t': '梅窩鹿地塘村', 'd': '範梁地產櫥窗相片 2026-12-29 · 1/F連露台 3房', 'p': 2600000, 'pl': '$260萬', 's': 600, 'r': 3, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-6'}, {'t': '梅窩新龍圍村', 'd': '範梁地產櫥窗相片 2026-12-29 · 1/F連露台 2房', 'p': 4100000, 'pl': '$410萬', 's': 700, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-7'}, {'t': '梅窩白銀鄉村', 'd': '範梁地產櫥窗相片 2026-12-29 · 1/F連露台 2房', 'p': 1980000, 'pl': '$198萬', 's': 400, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 0, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-8'}, {'t': '梅窩鹿地塘村', 'd': '範梁地產櫥窗相片 2026-12-29 · 2/F連天台 3房 連租約', 'p': 4380000, 'pl': '$438萬', 's': 700, 'r': 3, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-9'}, {'t': '梅窩海景大廈', 'd': '範梁地產櫥窗相片 2026-12-29 · 3房 實用402呎', 'p': 4500000, 'pl': '$450萬', 's': 402, 'r': 3, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-10'}, {'t': '梅窩海景大廈', 'd': '範梁地產櫥窗相片 2026-12-29 · 403呎+279呎天台 2房', 'p': 4000000, 'pl': '$400萬', 's': 403, 'r': 2, 'b': 0, 'src': '範梁地產櫥窗', 'k': '售', 'v': 1, 'u': 'https://lt1634.github.io/Mui-wo-house/#findley-photo-11'}]
 
+MANUAL += [{'t': '東涌藍天海岸', 'd': '28Hse · 藍天海岸1期5座高層 2房1浴 實用492呎', 'p': 19500, 'pl': '$19,500/月', 's': 492, 'r': 2, 'b': 1, 'src': '28Hse', 'k': '租', 'v': 1, 'a': '東涌', 'u': 'https://www.28hse.com/rent/apartment/property-4153070', 'e': '藍天海岸'}, {'t': '東涌藍天海岸', 'd': '28Hse · 第4期水藍天岸6座中層F室 2房 實用549呎', 'p': 21000, 'pl': '$21,000/月', 's': 549, 'r': 2, 'b': 1, 'src': '28Hse', 'k': '租', 'v': 1, 'a': '東涌', 'u': 'https://www.28hse.com/rent/apartment/a170/dg61/di61-116', 'e': '藍天海岸'}, {'t': '東涌藍天海岸', 'd': '28Hse · 藍天海岸第1期6座中層 2房1浴 實用490呎', 'p': 6300000, 'pl': '$630萬', 's': 490, 'r': 2, 'b': 1, 'src': '28Hse', 'k': '售', 'v': 1, 'a': '東涌', 'e': '藍天海岸', 'u': 'https://www.28hse.com/buy/apartment/property-4124864'}, {'t': '東涌藍天海岸', 'd': '28Hse · 藍天海岸第1期6座中層H室 2房1浴 實用490呎', 'p': 6500000, 'pl': '$650萬', 's': 490, 'r': 2, 'b': 1, 'src': '28Hse', 'k': '售', 'v': 1, 'a': '東涌', 'e': '藍天海岸', 'u': 'https://www.28hse.com/buy/apartment/property-4131272'}, {'t': '東涌藍天海岸', 'd': '28Hse · 藍天海岸第1期3座低層 3房2浴 實用792呎', 'p': 8300000, 'pl': '$830萬', 's': 792, 'r': 3, 'b': 2, 'src': '28Hse', 'k': '售', 'v': 1, 'a': '東涌', 'e': '藍天海岸', 'u': 'https://www.28hse.com/buy/apartment/property-3343820'}, {'t': '東涌藍天海岸', 'd': '28Hse · 藍天海岸第1期5座中層 3房 實用874呎', 'p': 9280000, 'pl': '$928萬', 's': 874, 'r': 3, 'b': 0, 'src': '28Hse', 'k': '售', 'v': 1, 'a': '東涌', 'e': '藍天海岸', 'u': 'https://www.28hse.com/buy/apartment/property-4061164'}, {'t': '東涌藍天海岸', 'd': '28Hse · 藍天海岸第1期1座中層G室 1房 實用399呎 連傢俬電器', 'p': 15000, 'pl': '$15,000/月', 's': 399, 'r': 1, 'b': 1, 'src': '28Hse', 'k': '租', 'v': 1, 'a': '東涌', 'e': '藍天海岸', 'u': 'https://www.28hse.com/rent/apartment/property-4128003'}, {'t': '東涌藍天海岸', 'd': 'Squarefoot · 藍天海岸第3期影岸‧紅8座高層H室 2房1浴 實用539呎', 'p': 19800, 'pl': '$19,800/月', 's': 539, 'r': 2, 'b': 1, 'src': 'Squarefoot', 'k': '租', 'v': 1, 'a': '東涌', 'e': '藍天海岸', 'u': 'https://www.squarefoot.com.hk/rent/apartment/property-106455'}, {'t': '東涌藍天海岸', 'd': 'Squarefoot · 藍天海岸第1期3座低層 3房2浴 實用874呎', 'p': 25000, 'pl': '$25,000/月', 's': 874, 'r': 3, 'b': 2, 'src': 'Squarefoot', 'k': '租', 'v': 1, 'a': '東涌', 'e': '藍天海岸', 'u': 'https://www.squarefoot.com.hk/cn/rent/apartment/property-106402'}, {'t': '東涌藍天海岸', 'd': 'Squarefoot · 藍天海岸第4期水藍‧天岸5座高層 3房2浴 實用749呎', 'p': 27800, 'pl': '$27,800/月', 's': 749, 'r': 3, 'b': 2, 'src': 'Squarefoot', 'k': '租', 'v': 1, 'a': '東涌', 'e': '藍天海岸', 'u': 'https://www.squarefoot.com.hk/rent/apartment/property-107035'}]
+
 def dedupe(items):
     seen, out = set(), []
     for x in items:
@@ -224,6 +228,9 @@ def main():
     for x in fresh + kept:
         x.setdefault("a", "梅窩")
     def _ok(x):
+        if x.get("e") == "藍天海岸" or "藍天海岸" in x["t"] + x["d"]:
+            x["e"] = "藍天海岸"
+            return x["s"] > 350 and x["p"] <= (10_000_000 if x["k"] == "售" else 30000)
         if x["k"] != "售":
             return x.get("a") != "東涌" or (x["s"] > 350 and x["p"] <= 25000)
         return (x["p"] <= 6_500_000 and x["s"] > 350) if x.get("a") == "東涌" else (x["p"] < 4_200_000 and x["s"] > 400)
