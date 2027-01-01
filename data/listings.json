@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "listings": [
   {
    "t": "梅窩村屋（四季 S2261）",
@@ -560,7 +560,7 @@
    "u": "https://www.28hse.com/rent/apartment/property-4153070",
    "e": "藍天海岸",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -578,7 +578,7 @@
    "u": "https://www.28hse.com/rent/apartment/a170/dg61/di61-116",
    "e": "藍天海岸",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -596,7 +596,7 @@
    "e": "藍天海岸",
    "u": "https://www.28hse.com/buy/apartment/property-4124864",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -614,7 +614,7 @@
    "e": "藍天海岸",
    "u": "https://www.28hse.com/buy/apartment/property-4131272",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -632,7 +632,7 @@
    "e": "藍天海岸",
    "u": "https://www.28hse.com/buy/apartment/property-3343820",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -650,7 +650,7 @@
    "e": "藍天海岸",
    "u": "https://www.28hse.com/buy/apartment/property-4061164",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -668,7 +668,7 @@
    "e": "藍天海岸",
    "u": "https://www.28hse.com/rent/apartment/property-4128003",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -686,7 +686,7 @@
    "e": "藍天海岸",
    "u": "https://www.squarefoot.com.hk/rent/apartment/property-106455",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -704,7 +704,7 @@
    "e": "藍天海岸",
    "u": "https://www.squarefoot.com.hk/cn/rent/apartment/property-106402",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -722,12 +722,12 @@
    "e": "藍天海岸",
    "u": "https://www.squarefoot.com.hk/rent/apartment/property-107035",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
    "t": "梅窩村屋單位放售(連天台)",
-   "d": "5 梅窩村屋單位放售(連天台) 南大嶼山 村屋 | 梅窩 實用面積: 450 呎 @5,289 元 四季物業 售 $238 萬元 1 房 , 1 浴室（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
+   "d": "5 梅窩村屋單位放售(連天台) 南大嶼山 村屋 | 梅窩 實用面積: 450 呎 @5,289 元 四季物業 售 $238 萬元 1 房 , 1 浴室（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
    "p": 2380000,
    "pl": "$238萬",
    "s": 450,
@@ -744,7 +744,7 @@
   },
   {
    "t": "梅窩近碼頭單位放售",
-   "d": "7 梅窩近碼頭單位放售 南大嶼山 唐樓 | Harbour View 實用面積: 412 呎 @9,223 元 四季物業 售 $380 萬元 2 房 , 1（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
+   "d": "7 梅窩近碼頭單位放售 南大嶼山 唐樓 | Harbour View 實用面積: 412 呎 @9,223 元 四季物業 售 $380 萬元 2 房 , 1（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
    "p": 3800000,
    "pl": "$380萬",
    "s": 412,
@@ -812,7 +812,7 @@
   },
   {
    "t": "銀河灣畔",
-   "d": "1 黃金 一房單位，鄰近碼頭往返中環 南大嶼山 銀河灣畔 | 梅窩銀鑛灣路6號 實用面積: 532 呎 @31.6 元 信和集團住宅租務部 租 $16,800（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
+   "d": "1 黃金 一房單位，鄰近碼頭往返中環 南大嶼山 銀河灣畔 | 梅窩銀鑛灣路6號 實用面積: 532 呎 @31.6 元 信和集團住宅租務部 租 $16,800（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
    "p": 16800,
    "pl": "$16,800/月",
    "s": 532,
@@ -863,7 +863,7 @@
   },
   {
    "t": "鹿地塘",
-   "d": "鹿地塘村屋 3房（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
+   "d": "鹿地塘村屋 3房（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
    "p": 11500,
    "pl": "$11,500／月",
    "s": 700,
@@ -897,7 +897,7 @@
   },
   {
    "t": "梅窩村屋",
-   "d": "1/F MUI WO VILLAGE HOUSE · 1樓（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
+   "d": "1/F MUI WO VILLAGE HOUSE · 1樓（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
    "p": 13000,
    "pl": "$13,000／月",
    "s": 700,
@@ -914,7 +914,7 @@
   },
   {
    "t": "銀河灣畔",
-   "d": "RIVERWALK DUPLEX + TERRACE · 複式連平台（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
+   "d": "RIVERWALK DUPLEX + TERRACE · 複式連平台（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）（疑似重複）",
    "p": 16800,
    "pl": "$16,800／月",
    "s": 532,
@@ -977,7 +977,7 @@
    "a": "東涌",
    "u": "https://www.house730.com/buy/u2e27178/映灣園/",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5850000
   },
@@ -995,7 +995,7 @@
    "a": "東涌",
    "u": "https://www.house730.com/buy/u2e27178/映灣園/",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5850000
   },
@@ -1013,7 +1013,7 @@
    "a": "東涌",
    "u": "https://www.ricacorp.com/list/buy/東涌-district-新界西-scope-hk",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5900000
   },
@@ -1031,7 +1031,7 @@
    "a": "東涌",
    "u": "https://www.house730.com/buy/u2e27178/映灣園/",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5850000
   },
@@ -1049,7 +1049,7 @@
    "a": "東涌",
    "u": "https://www.house730.com/buy/u2e27178/映灣園/",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5850000
   },
@@ -1067,7 +1067,7 @@
    "a": "東涌",
    "u": "https://www.ricacorp.com/list/buy/東涌-district-新界西-scope-hk",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5900000
   },
@@ -1085,7 +1085,7 @@
    "a": "東涌",
    "u": "https://www.ricacorp.com/list/buy/東涌-district-新界西-scope-hk",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5900000
   },
@@ -1103,7 +1103,7 @@
    "a": "東涌",
    "u": "https://www.house730.com/buy/u2e27178/映灣園/",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5850000
   },
@@ -1121,7 +1121,7 @@
    "a": "東涌",
    "u": "https://www.ricacorp.com/list/buy/東涌-district-新界西-scope-hk",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5900000
   },
@@ -1139,7 +1139,7 @@
    "a": "東涌",
    "u": "https://www.house730.com/buy/u2e27178/映灣園/",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1156,7 +1156,7 @@
    "a": "東涌",
    "u": "https://www.ricacorp.com/list/buy/東涌-district-新界西-scope-hk",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5900000
   },
@@ -1174,7 +1174,7 @@
    "a": "東涌",
    "u": "https://www.ricacorp.com/list/buy/東涌-district-新界西-scope-hk",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1191,7 +1191,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/buy/a170/dg61",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5600000
   },
@@ -1209,7 +1209,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/buy/a170/dg61",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5600000
   },
@@ -1227,7 +1227,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/buy/a170/dg61",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": true,
    "prev_price": 5600000
   },
@@ -1245,7 +1245,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/buy/a170/dg61",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1262,7 +1262,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/buy/apartment/property-4137390",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1279,7 +1279,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/buy/apartment/property-4082741",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false,
    "hos": 1
   },
@@ -1297,7 +1297,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/buy/apartment/property-4101178",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false,
    "hos": 1
   },
@@ -1315,7 +1315,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/buy/apartment/property-4126978",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false,
    "hos": 1
   },
@@ -1333,7 +1333,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/buy/apartment/property-4115480",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false,
    "hos": 1
   },
@@ -1351,7 +1351,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4139731",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1368,7 +1368,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4141338",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1385,7 +1385,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4120973",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1402,7 +1402,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4129045",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1419,7 +1419,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4121707",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1436,7 +1436,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4118145",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1453,7 +1453,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4134216",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1470,7 +1470,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4128207",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1487,7 +1487,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4128475",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1504,7 +1504,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4149752",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1521,7 +1521,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4137414",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   },
   {
@@ -1538,7 +1538,7 @@
    "a": "東涌",
    "u": "https://www.28hse.com/rent/apartment/property-4108730",
    "first_seen": "2026-12-31",
-   "is_new": true,
+   "is_new": false,
    "price_changed": false
   }
  ]
